@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relay Beacon</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Remote team co-op</p>
+          <h1>Relay Beacon</h1>
+        </div>
+        <div class="session">
+          <button id="newMission" class="ghost">New mission</button>
+          <button id="shareState" class="primary">Copy recap</button>
+        </div>
+      </section>
+
+      <section class="game">
+        <aside class="panel setup" aria-label="Mission setup">
+          <div class="panel-head">
+            <h2>Crew</h2>
+            <span id="phasePill">Setup</span>
+          </div>
+          <label>
+            Player names
+            <textarea id="playerNames" rows="4" spellcheck="false">Mira
+Devon
+Kai
+Noor</textarea>
+          </label>
+          <div class="split">
+            <label>
+              Plan timer
+              <select id="timerLength">
+                <option value="30">30 sec</option>
+                <option value="45" selected>45 sec</option>
+                <option value="60">60 sec</option>
+                <option value="90">90 sec</option>
+              </select>
+            </label>
+            <label>
+              Difficulty
+              <select id="difficulty">
+                <option value="easy">Warm-up</option>
+                <option value="normal" selected>Standard</option>
+                <option value="hard">Crunch</option>
+              </select>
+            </label>
+          </div>
+          <button id="startMission" class="primary wide">Start mission</button>
+
+          <div class="divider"></div>
+          <h2>Round Flow</h2>
+          <ol class="flow">
+            <li>Discuss a plan over call or chat.</li>
+            <li>Queue up to three shared actions.</li>
+            <li>Execute and adapt to the storm.</li>
+          </ol>
+        </aside>
+
+        <section class="board-wrap" aria-label="Game board">
+          <div class="hud">
+            <div>
+              <span class="label">Round</span>
+              <strong id="round">1</strong>
+            </div>
+            <div>
+              <span class="label">Energy</span>
+              <strong id="energy">12</strong>
+            </div>
+            <div>
+              <span class="label">Signal</span>
+              <strong id="signal">0%</strong>
+            </div>
+            <div>
+              <span class="label">Timer</span>
+              <strong id="timer">45</strong>
+            </div>
+          </div>
+          <canvas id="board" width="720" height="720" aria-label="Relay Beacon board"></canvas>
+          <div class="legend" aria-label="Map legend">
+            <span><i class="ship"></i> ship</span>
+            <span><i class="beacon"></i> beacon</span>
+            <span><i class="cache"></i> cache</span>
+            <span><i class="storm"></i> storm</span>
+            <span><i class="unknown"></i> unknown</span>
+          </div>
+        </section>
+
+        <aside class="panel controls" aria-label="Action controls">
+          <div class="panel-head">
+            <h2>Actions</h2>
+            <span id="queueCount">0 / 3</span>
+          </div>
+          <div class="action-grid" id="actionGrid"></div>
+          <div class="dirs" aria-label="Direction controls">
+            <button data-dir="N" title="North">↑</button>
+            <button data-dir="W" title="West">←</button>
+            <button data-dir="E" title="East">→</button>
+            <button data-dir="S" title="South">↓</button>
+          </div>
+          <div class="queue" id="queue"></div>
+          <div class="button-row">
+            <button id="clearQueue" class="ghost">Clear</button>
+            <button id="executeRound" class="primary">Execute</button>
+          </div>
+          <button id="timerToggle" class="wide">Start planning timer</button>
+
+          <div class="divider"></div>
+          <h2>Mission Log</h2>
+          <div class="log" id="log" aria-live="polite"></div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
